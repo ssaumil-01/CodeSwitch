@@ -4,6 +4,7 @@ import { api, errorMessage } from '../lib/api';
 import { useTitle } from '../lib/hooks';
 import { newLabel, oldLabel } from '../lib/format';
 import { ChangeTag, ErrorBox, Spinner, VerifiedBadge } from '../components/ui';
+import AddToDeck from '../components/AddToDeck';
 
 export default function SectionPage() {
   const { id } = useParams();
@@ -55,6 +56,7 @@ export default function SectionPage() {
           This mapping has not yet been checked against the official Gazette text. Confirm it before relying on it.
         </p>
       )}
+      <AddToDeck sectionId={section._id} />
       {section.source && <p className="mt-2 text-xs text-slate-500">Source: {section.source}</p>}
     </article>
   );
