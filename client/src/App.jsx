@@ -8,6 +8,7 @@ import AuthPage from './pages/AuthPage';
 import DecksPage from './pages/DecksPage';
 import DeckPage from './pages/DeckPage';
 import PracticePage from './pages/PracticePage';
+import AboutPage from './pages/AboutPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
         <Route path="decks" element={<ProtectedRoute><DecksPage /></ProtectedRoute>} />
         <Route path="decks/:id" element={<ProtectedRoute><DeckPage /></ProtectedRoute>} />
         <Route path="decks/:id/practice" element={<ProtectedRoute><PracticePage /></ProtectedRoute>} />
+        <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
