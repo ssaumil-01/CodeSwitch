@@ -1,8 +1,10 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import ProtectedRoute from './components/ProtectedRoute';
 import SearchPage from './pages/SearchPage';
 import SectionPage from './pages/SectionPage';
 import AnnotatePage from './pages/AnnotatePage';
+import AuthPage from './pages/AuthPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function App() {
@@ -12,6 +14,9 @@ export default function App() {
         <Route index element={<SearchPage />} />
         <Route path="sections/:id" element={<SectionPage />} />
         <Route path="annotate" element={<AnnotatePage />} />
+        <Route path="login" element={<AuthPage mode="login" />} />
+        <Route path="register" element={<AuthPage mode="register" />} />
+        <Route path="decks" element={<ProtectedRoute><p>Your decks will appear here.</p></ProtectedRoute>} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

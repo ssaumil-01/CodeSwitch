@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export const DISCLAIMER = 'For study purposes only. Not legal advice. Always confirm with the official Gazette text.';
 
@@ -12,8 +13,29 @@ const NAV = [
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
   const linkClass = ({ isActive }) =>
     `block rounded px-3 py-2 text-sm ${isActive ? 'bg-navy-700 text-white' : 'text-navy-100 hover:bg-navy-700 hover:text-white'}`;
+
+  const account = user ? (
+    <>
+      <span className="px-3 py-2 text-sm text-navy-100" title={user.email}>Hi, {user.name.split(' ')[0]}</span>
+      <button
+        onClick={() => { logout(); navigate('/'); }}
+        className="block rounded px-3 py-2 text-left text-sm text-navy-100 hover:bg-navy-700 hover:text-white"
+      >
+        Log out
+      </button>
+    </>
+  ) : (
+    <>
+      <NavLink to="/login" className={linkClass}>Log in</NavLink>
+      <Link to="/register" className="block rounded bg-accent-500 px-3 py-2 text-sm font-medium text-navy-900 hover:bg-accent-100">
+        Sign up
+      </Link>
+    </>
+  );
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -39,6 +61,8 @@ export default function Layout() {
                 {n.label}
               </NavLink>
             ))}
+            <span className="mx-2 h-5 w-px bg-navy-700" aria-hidden />
+            {account}
           </nav>
         </div>
         {open && (
@@ -48,6 +72,7 @@ export default function Layout() {
                 {n.label}
               </NavLink>
             ))}
+            <div className="border-t border-navy-700 pt-2">{account}</div>
           </nav>
         )}
       </header>
