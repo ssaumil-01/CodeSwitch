@@ -14,12 +14,6 @@ On 1 July 2024 India replaced the IPC, CrPC and Indian Evidence Act with the BNS
 - **Accounts and decks.** Sign up, log in, and save sections into named decks.
 - **Flashcard practice.** Drill a deck with Leitner-box spaced repetition (cards come back after 1, 2, 4, 8 or 16 days).
 
-## Screenshots
-
-| Search | Annotator | Practice |
-| --- | --- | --- |
-| _screenshot here_ | _screenshot here_ | _screenshot here_ |
-
 ## Tech stack
 
 | Layer | Tools |
