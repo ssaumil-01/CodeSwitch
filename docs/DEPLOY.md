@@ -31,6 +31,7 @@ Before you start, push the repo to GitHub (Render and Vercel both deploy from a 
    ```
    mongodb+srv://<username>:<db_password>@<cluster-host>/codeswitch?retryWrites=true&w=majority&appName=codeswitch
    ```
+   Keep the real string only in `server/.env` and in Render's environment settings. Never paste it into a file that gets committed.
    If the password contains special characters (`@ : / ? # %`), URL-encode them (e.g. `@` → `%40`), or generate a password without them.
 
 ### Seed the Atlas database (run from your laptop)
